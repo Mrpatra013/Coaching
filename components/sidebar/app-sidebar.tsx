@@ -39,6 +39,14 @@ const data = {
       ),
     },
     {
+      title: "Notes",
+      url: "/admin/notes",
+      icon: (
+        <FileTextIcon
+        />
+      ),
+    },
+    {
       title: "Analytics",
       url: "#",
       icon: (

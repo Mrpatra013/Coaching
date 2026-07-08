@@ -193,3 +193,19 @@ model LessonProgress {
 
   @@unique([userId, lessonId])
 }
+
+model Note {
+  id           String   @id @default(uuid())
+  title        String
+  description  String
+  classLevel   String // "9" | "10" | "11" | "12"
+  stream       String? // "Science" | "Commerce" | "Arts" — null for class 9 & 10
+  subject      String
+  fileKey      String // S3 object key (NOT the PDF binary)
+  fileName     String // original filename, for display in cards
+  thumbnailKey String
+  price        Int      @default(0) // paise; wired up in Phase 2
+  isPublished  Boolean  @default(false) // controls buyer visibility later
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
